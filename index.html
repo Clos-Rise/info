@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClosRise — Bio</title>
+  <meta name="description" content="ClosRise — links & contacts">
+  <meta property="og:title" content="ClosRise">
+  <meta property="og:description" content="Personal bio card">
+  <meta property="og:type" content="website">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23c9a961'%3E✦%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg: #080a09;
+      --card-bg: rgba(10, 12, 11, 0.65);
+      --gold: #c9a961;
+      --gold-dim: rgba(201, 169, 97, 0.25);
+      --white: #f0ece2;
+      --white-dim: rgba(240, 236, 226, 0.5);
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(201, 169, 97, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      max-width: 540px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-dim);
+      padding: 72px 56px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(201, 169, 97, 0.1);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.4s ease;
+    }
+
+    .card::before,
+    .card::after {
+      content: '';
+      position: absolute;
+      left: 15%;
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.4;
+    }
+
+    .card::before { top: -1px; }
+    .card::after { bottom: -1px; }
+
+    .name {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 300;
+      letter-spacing: 0.55em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+      padding-left: 0.55em;
+    }
+
+    .name span {
+      display: inline-block;
+    }
+
+    .role {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--gold);
+      margin-top: 18px;
+      opacity: 0.9;
+    }
+
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      margin: 40px auto;
+      opacity: 0.5;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px 48px;
+      align-items: baseline;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .platform {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+      text-align: right;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .handle {
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      text-decoration: none;
+      position: relative;
+      display: inline-block;
+      transition: color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .handle::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .handle:hover {
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .handle:hover::after {
+      width: 100%;
+    }
+
+    .handle.copyable {
+      cursor: copy;
+    }
+
+    .handle.copyable:active {
+      opacity: 0.6;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 56px 32px;
+      }
+      .links {
+        gap: 18px 28px;
+      }
+      .name {
+        letter-spacing: 0.35em;
+        padding-left: 0.35em;
+      }
+    }
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      animation: fadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(10, 12, 11, 0.9);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card" id="card">
+    <h1 class="name">ClosRise</h1>
+    <p class="role">Research & Development</p>
+    
+    <div class="divider"></div>
+    
+    <div class="links">
+      <span class="platform">VK</span>
+      <a href="https://vk.com/tifanarey" target="_blank" rel="noopener noreferrer" class="handle">tifanarey</a>
+
+      <span class="platform">Hugging Face</span>
+      <a href="https://huggingface.co/ClosRise" target="_blank" rel="noopener noreferrer" class="handle">ClosRise</a>
+
+      <span class="platform">X</span>
+      <a href="https://x.com/ClosRise" target="_blank" rel="noopener noreferrer" class="handle">@ClosRise</a>
+
+      <span class="platform">GitHub</span>
+      <a href="https://github.com/Clos-Rise" target="_blank" rel="noopener noreferrer" class="handle">Clos-Rise</a>
+
+      <span class="platform">GitVerse</span>
+      <a href="https://gitverse.ru/ClosRise" target="_blank" rel="noopener noreferrer" class="handle">ClosRise</a>
+
+      <span class="platform">Dzen</span>
+      <a href="https://dzen.ru/closerise" target="_blank" rel="noopener noreferrer" class="handle">closerise</a>
+
+      <span class="platform">Discord</span>
+      <span class="handle copyable" data-copy="@darkesternew">@darkesternew</span>
+
+      <span class="platform">Telegram</span>
+      <span class="handle copyable" data-copy="@Darkesternew">@Darkesternew</span>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    (function() {
+      const card = document.getElementById('card');
+      const toast = document.getElementById('toast');
+      let toastTimeout;
+
+      function handleMove(e) {
+        if (window.innerWidth < 768) return;
+        const xAxis = (window.innerWidth / 2 - e.pageX) / 70;
+        const yAxis = (window.innerHeight / 2 - e.pageY) / 70;
+        card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+      }
+
+      function handleLeave() {
+        card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+      }
+
+      document.addEventListener('mousemove', handleMove);
+      document.addEventListener('mouseleave', handleLeave);
+
+      document.querySelectorAll('.copyable').forEach(el => {
+        el.addEventListener('click', () => {
+          const text = el.getAttribute('data-copy');
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(showToast);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast();
+            } catch (err) {
+              console.error('Copy failed', err);
+            }
+            document.body.removeChild(ta);
+          }
+        });
+      });
+
+      function showToast() {
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 1800);
+      }
+    })();
+  </script>
+</body>
+</html>
